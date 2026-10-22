@@ -143,13 +143,19 @@ years:
 <ul style="list-style-type: none;">
 
   <li style="margin-top: 0px; margin-bottom: 20px;">
-    <b><a href="{{ site.url }}/downloads/talk_iiswc_2025.pdf" style="color:#0089cf">Talk — Does Linux Provide Performanc Isolation for NVMe SSDs? Configuring cgroups for I/O Control in the NVMe Era </a></b> <br>
+    <b><a href="{{ site.url }}/downloads/talk_iiswc_2026.pdf" style="color:#0089cf">Talk — Characterizing Energy Efficiency Trade-offs in the Linux Storage Stack for Flash-based NVMe SSDs </a></b> <br>
+    Joseph Kanichai, <u>Krijn Doekemeijer</u>, Steven van der Vlugt, Dante Niewenhuis, Tiziano De Matteis, Animesh Trivedi (2026 September)<br>
+    <i style="color:#868e96">In 2026 IEEE International Symposium on Workload Characterization (IISWC), Boulder, CO, USA</i><br>
+  </li>
+
+  <li style="margin-top: 0px; margin-bottom: 20px;">
+    <b><a href="{{ site.url }}/downloads/talk_iiswc_2025.pdf" style="color:#0089cf">Talk — Does Linux Provide Performance Isolation for NVMe SSDs? Configuring cgroups for I/O Control in the NVMe Era </a></b> <br>
     <u>Krijn Doekemeijer</u>, Zebin Ren, Tiziano De Matteis, Balakrishnan Chandrasekaran, Animesh Trivedi (2025 October)<br>
     <i style="color:#868e96">In 2025 IEEE International Symposium on Workload Characterization (IISWC), Irvine, CA, USA</i><br>
   </li>
 
   <li style="margin-top: 0px; margin-bottom: 20px;">
-    <b><a href="{{ site.url }}/downloads/talk_systor_2024.pdf" style="color:#0089cf">Talk — Exploring I/O Management Performance in ZNS with ConfZNS++</a></b> <b><a href="https://drive.google.com/file/d/1uJ_fTApyBCzGz26bsxnK4cJV63liuq9y/view?usp=drive_link" style="color:#0089cf">(video)</a></b> <br>
+    <b><a href="{{ site.url }}/downloads/talk_systor_2024.pdf" style="color:#0089cf">Talk — Exploring I/O Management Performance in ZNS with ConfZNS++</a></b> <br>
     <u>Krijn Doekemeijer</u>, Dennis Maisenbacher, Zebin Ren, Nick Tehrany, Matias Bjørling, Animesh Trivedi (2024 September)<br>
     <i style="color:#868e96">In Proceedings of the 17th ACM International Conference on Systems and Storage (SYSTOR'24), Virtual, Israel</i><br>
   </li>
