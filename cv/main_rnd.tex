@@ -15,6 +15,7 @@
 \usepackage{verbatim}
 \usepackage{enumitem}
 \usepackage{needspace}
+\usepackage{fontawesome5}
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
@@ -90,6 +91,28 @@
 \setlist[employmentDetails]{label={},leftmargin=0pt,labelsep=0pt,
   topsep=2pt,itemsep=2pt,parsep=0pt,partopsep=0pt,before=\small}
 
+\newcommand{\projectlink}[2]{%
+    \href{#2}{\textbf{#1}\,\textsuperscript{\tiny\faExternalLink*}}%
+}
+
+\newcommand{\presentationlink}[2]{%
+    \href{#2}{\emph{Presenter at #1}\,\textsuperscript{\tiny\faExternalLink*}}%
+}
+
+% Shared layout for CV entries.
+\newcommand{\cvEntry}[3]{%
+  \par\addvspace{6pt}%
+  \noindent\begin{minipage}{\linewidth}
+    \raggedright#1\par
+    {\small\textit{#2}\par}
+    \if\relax\detokenize{#3}\relax\else\vspace{2pt}{\small #3\par}\fi
+  \end{minipage}\par
+}
+
+\newcommand{\systemsProject}[4]{%
+  \cvEntry{\projectlink{#1}{#2}}{#3}{#4}%
+}
+
 \newcommand{\resumeSubSubheading}[2]{
     \item
     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
@@ -145,20 +168,18 @@
 
 
 \employmentHeading
-      {PhD Researcher in Computer Science}{Dec. 2022 -- Nov. 2026}
+      {PhD Researcher in Computer Science}{Dec. 2022 -- Dec. 2026}
       {Vrije Universiteit Amsterdam (VU)}{Amsterdam, The Netherlands}
 
 \begin{employmentDetails}
-      \item{
-        \textbf{Dissertation}: \emph{Characterizing and Optimizing QoS for the NVMe storage interface}.
-      }
       \item{
         Designed, implemented, and benchmarked storage systems software in C, C++, Python, and Bash.  
         %
         Developed benchmarking and tracing tools, key-value stores, I/O schedulers, and emulation infrastructure for NVMe Zoned Namespace (ZNS) devices.
         %
         Investigated performance isolation provided by Linux cgroups and I/O schedulers on NVMe SSDs. 
-        %
+      }
+      \item{
         Supervised eight student systems projects and assisted in teaching five computer systems courses.
       }
 \end{employmentDetails}
@@ -184,72 +205,88 @@
 
 \begin{employmentDetails}
         \item{ 
-          Set up the analytics pipeline using Google Analytic and Google Tag Manager, telemetry, and A/B testing tools based on genetic algorithms.
+          Set up an analytics pipeline using Google Analytics and Google Tag Manager, telemetry, and A/B testing tools based on genetic algorithms.
           %
-          Worked on full-stack web development (PHP, TypeScript, React) and DevOps (AWS, CI/CD). 
+          Worked on full-stack web development (PHP, TypeScript, React) and DevOps (AWS, CI/CD) as well. 
         }
 
 \end{employmentDetails}
 
 %-----------EDUCATION-----------
 \section{Education}
-\resumeSubHeadingListStart
-    \resumeSubheading
-    {Vrije Universiteit Amsterdam and Universiteit van Amsterdam}{Amsterdam, The Netherlands}
-    {Joint Masters degree in Computer Science (Big Data Engineering track). GA 8.9}{Sep. 2020 -- Aug. 2022}
-  \resumeSubheading
-    {Utrecht University}{Utrecht, The Netherlands}
-    {Bachelors degree in Computer Science (Gametech specialization). GA 8.6}{Sep. 2017 -- May 2020}
-\resumeSubHeadingListEnd
 
+\employmentHeading
+  {PhD in Computer Science}{Dec. 2022 -- Expected 2027}
+  {Vrije Universiteit Amsterdam}{Amsterdam, The Netherlands}
+
+\begin{employmentDetails}
+  \item Dissertation: \emph{Characterizing and Optimizing QoS for the NVMe storage interface}. \\ Defense expected in 2027.
+\end{employmentDetails}
+
+\employmentHeading
+  {Joint MSc in Computer Science {\normalfont\small (Big Data Engineering)}}{Sep. 2020 -- Aug. 2022}
+  {Vrije Universiteit Amsterdam and Universiteit van Amsterdam}{Amsterdam, The Netherlands}
+
+\begin{employmentDetails}
+  \item Grade average: 8.9/10 (cum laude). Recipient of the Amsterdam Data Science (ADS) Thesis Award.
+\end{employmentDetails}
+
+\employmentHeading
+  {BSc in Computer Science {\normalfont\small (Game Technology)}}{Sep. 2017 -- May 2020}
+  {Utrecht University}{Utrecht, The Netherlands}
+
+\begin{employmentDetails}
+  \item Grade average: 8.6/10.
+\end{employmentDetails}
 
 %-----------PROJECTS-----------
-\section{Research Projects}
-    \resumeSubHeadingListStart
-    \resumeProjectHeading
-      {\textbf{isol-bench} $|$ \emph{NVMe SSDs, benchmark}} {January 2025 -- December 2025}
-      \resumeItemListStart
-        \resumeItem{isol-bench is a benchmark to evaluate performance isolation of NVMe storage.
-        See: \href{https://github.com/stonet-research/isol-bench}{\underline{https://github.com/stonet-research/isol-bench}}.   }
-      \resumeItemListEnd
-    \resumeProjectHeading
-      {\textbf{ConfZNS++} $|$ \emph{ZNS SSDs, emulator}} {April 2024 -- December 2025}
-      \resumeItemListStart
-        \resumeItem{ConfZNS++ is the first function-accurate emulator for ZNS that incorporates realistic I/O management operations.
-        See: \href{https://github.com/stonet-research/confznsplusplus}{\underline{https://github.com/stonet-research/confznsplusplus}}.   }
-      \resumeItemListEnd
-    \resumeProjectHeading
-      {\textbf{ZINC} $|$ \emph{ZNS SSDs, I/O scheduler, kernel modules}} {October 2023 -- December 2025}
-      \resumeItemListStart
-        \resumeItem{ZINC is an I/O scheduler for ZNS with I/O management operations (i.e., reset and finish) as first-class citizens.
-        See: \href{https://github.com/stonet-research/zinc-schedulers}{\underline{https://github.com/stonet-research/zinc-schedulers}}.   }
-      \resumeItemListEnd
-    \resumeProjectHeading
-      {\textbf{ZWAL} $|$ \emph{ZNS SSDs, KV-store, WAL}} {July 2023 -- December 2025}
-      \resumeItemListStart
-        \resumeItem{ZWAL is a write-ahead log (WAL) redesigned to make use of the ZNS SSD append operation. It aims to leverage 
-        the performance stability of ZNS, but keep throughput at high levels with the append operation. It is built on top of SZD.
-        See \href{https://github.com/stonet-research/zwal}{\underline{https://github.com/stonet-research/zwal}}. }
-      \resumeItemListEnd
-    \resumeProjectHeading
-      {\textbf{zns-tools} $|$ \emph{ZNS SSDs, tracing, profiling, end-to-end, BPF}} {March 2023 -- December 2025}
-      \resumeItemListStart
-        \resumeItem{zns-tools is the first step to make an end-to-end tool to trace storage requests from application to storage. For now it traces
-        F2FS and Btrfs activity on ZNS, but we plan to extend it. See \href{https://github.com/stonet-research/zns-tools}{\underline{https://github.com/stonet-research/zns-tools}}. }
-      \resumeItemListEnd
-    \resumeProjectHeading
-      {\textbf{TropoDB} $|$ \emph{ZNS SSDs, Key-value store, SPDK, raw storage}} {February 2022 -- August 2024}
-      \resumeItemListStart
-        \resumeItem{ TropoDB is an research project on redesigning LSM-tree KV-stores for flash SSDs. It is an implementation in user-space (using SPDK) 
-        that is originally built for ZNS SSDs. The intent is to provide a research project for each component of the LSM-tree.
-        See: \href{https://github.com/Krien/TropoDB}{\underline{github.com/Krien/TropoDB}}. }
-      \resumeItemListEnd
-    \resumeProjectHeading
-      {\textbf{Simple ZNS Device (SZD)} $|$ \emph{ZNS SSDs, SPDK, io\_uring, API}} {February 2022 -- December 2025}
-      \resumeItemListStart
-        \resumeItem{SZD is a storage engine for NVMe (ZNS) SSDs. It uses an opinionated subset of SPDK
-        and io\_uring. See \href{https://github.com/Krien/SimpleZNSDevice}{\underline{github.com/Krien/SimpleZNSDevice}}.  }
-      \resumeItemListEnd
+\section{Selected Systems Projects}
+
+\systemsProject
+  {isol-bench}{https://github.com/stonet-research/isol-bench}
+  {NVMe SSDs, benchmarking, Python}
+  {Benchmark suite for characterizing performance isolation of NVMe SSDs. It includes an isolation characterization of Linux cgroups and I/O schedulers.} 
+
+  \systemsProject
+  {ConfZNS++}{https://github.com/stonet-research/confznsplusplus}
+  {ZNS SSDs, emulator, C}
+  {Function-accurate emulator for flash-based ZNS SSDs, enabling  accurate performance characterizations of storage software and I/O management operations.}
+
+\systemsProject
+  {zns-tools}{https://github.com/stonet-research/zns-tools}
+  {ZNS SSDs, tracing, profiling, C, BPF, UI}
+  {End-to-end profiling tools that trace I/O from applications through the Linux storage stack down to the SSD, including file system operations, using BPF.}
+
+\systemsProject
+  {TropoDB}{https://github.com/Krien/TropoDB}
+  {ZNS SSDs, key-value store, SPDK, user-space, C++}
+  {LSM-tree-based key-value store designed from the ground up for ZNS SSDs. Implemented entirely in user space using SPDK, accessing storage directly without a file system.}
+
+\systemsProject
+  {ZINC}{https://github.com/stonet-research/zinc-scheduler}
+  {ZNS SSDs, I/O scheduler, kernel module, C}
+  {I/O scheduler for ZNS SSDs that treats I/O management operations (i.e., reset and finish) as first-class scheduling operations.}
+
+\systemsProject
+  {ZWAL}{https://github.com/stonet-research/zwal}
+  {ZNS SSDs, Key-value store, write-ahead logging, C++}
+  {Write-ahead log (WAL) redesigned for ZNS zone append operation, improving PUT scalability on ZNS while maintaining fast recovery.}
+
+\systemsProject
+  {Simple ZNS Device (SZD)}{https://github.com/Krien/SimpleZNSDevice}
+  {ZNS SSDs, SPDK, io\_uring, API, C++, C}
+  {Storage engine for ZNS SSDs exposing an opinionated subset of SPDK and io\_uring functionality to simplify storage software development.}
+
+\systemsProject
+  {nvme-energy-bench}{https://github.com/atlarge-research/nvme-energy-bench}
+  {NVMe SSDs, benchmarking, energy efficiency, Rust, Python}
+  {Benchmark suite for characterizing energy efficiency of workloads using NVMe SSDs.} 
+
+%\systemsProject
+%  {NVMeBenchmarks}{https://github.com/stonet-research/NVMeBenchmarks}
+%  {ZNS SSDs, benchmarking, SPDK, C++, Python}
+%  {Benchmark suite for characterizing the performance of NVMe ZNS SSDs, including custom code for benchmarking I/O management operations.} 
+
         % \resumeProjectHeading
         %   {\textbf{File system for ZNS SSDs} $|$ \emph{C, C++, CMake, ZNS SSDs}} {November 2021 -- December 2021}
         %   \resumeItemListStart
@@ -295,238 +332,159 @@
     %       \resumeItemListStart
     %         \resumeItem{Developing a 3d beat 'em up game in the game engine Unity with a team of 4. For this project, I created the AI, UI and I/O logic,  menu and various multiplayer aspects of the game. }
     %       \resumeItemListEnd
-    \resumeSubHeadingListEnd
 
+\section{Selected Publications}
 
-\section{Research}
+\cvEntry
+  {\projectlink{Characterizing Energy Efficiency Trade-offs in the Linux Storage Stack for Flash-based NVMe SSDs}{https://atlarge-research.com/pdfs/2026-iiswc-nvme-energy.pdf}}
+  {2026 IEEE International Symposium on Workload Characterization (IISWC)}
+  {J.S. Kanichai*, \underline{K. Doekemeijer*},  S. van der Vlugt, D. Niewenhuis, T. De Matteis, A. Trivedi\par \presentationlink{IISWC'26}{https://krien.github.io/downloads/talk_iiswc_2026.pdf}}
 
-\textbf{Refereed publications}
-\begin{itemize}[label={}]
+\cvEntry
+  {\projectlink{Does Linux Provide Performance Isolation for NVMe SSDs? Configuring cgroups for I/O Control in the NVMe Era}{https://atlarge-research.com/pdfs/2025-iiswc-cgroups.pdf}}
+  {2025 IEEE International Symposium on Workload Characterization (IISWC)}
+  {\underline{K. Doekemeijer}, Z. Ren, T. De Matteis, B. Chandrasekaran, A. Trivedi\par  \emph{Best Paper Award nomination} \textperiodcentered ~ \presentationlink{IISWC'25}{https://krien.github.io/downloads/talk_iiswc_2025.pdf}.}
 
-\item
-  ``Characterizing Energy Efficiency Trade-offs in the Linux Storage Stack for Flash-based NVMe SSDs'', 
-  J.S. Kanichai, \underline{K. Doekemeijer},  S. van der Vlugt, D. Niewenhuis, T. De Matteis, A.Trivedi, 
-  \textit{In 2026 IEEE International Symposium on Workload Characterization (IISWC)}, 
-  September, 2026.
+%\cvEntry
+%  {\projectlink{Storage-Based Approximate Nearest Neighbor Search: What are the Performance Cost and I/O Characteristics?}{https://atlarge-research.com/pdfs/2025-iiswc-vectordb.pdf}}
+%  {In 2025 IEEE International Symposium on Workload Characterization (IISWC), October 2025}
+%  {Z. Ren, \underline{K. Doekemeijer},  P. Apparao, A. Trivedi}
 
-\item
-  ``Does Linux Provide Performance Isolation for NVMe SSDs? Configuring cgroups for I/O Control in the NVMe Era'', 
-  \underline{K. Doekemeijer}, Z. Ren, T. De Matteis, B. Chandrasekaran, A.Trivedi, 
-  \textit{In 2025 IEEE International Symposium on Workload Characterization (IISWC)}, 
-  October, 2025.
-  \textbf{Nominated for ``Best paper award''}.
+%\cvEntry
+%  {\projectlink{PowerSensor3: A fast and accurate open source power measurement tool}{https://arxiv.org/pdf/2504.17883}}
+%  {2025 IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS), August 2025}
+%  {S. van der Vlugt, L. Oostrum, G. Schoonderbeek, B. van Werkhoven, B. Veenboer, \underline{K. Doekemeijer}, J. Romein}
 
-\item
-  ``Storage-Based Approximate Nearest Neighbor Search: What are the Performance Cost and I/O Characteristics?'', 
-  Z. Ren, \underline{K. Doekemeijer},  P. Apparao, A.Trivedi, 
-  \textit{In 2025 IEEE International Symposium on Workload Characterization (IISWC)}, 
-  October, 2025.
+%  \cvEntry
+%  {\projectlink{Columbo: A Reasoning Framework for Kubernetes’ Configuration Space}{https://atlarge-research.com/pdfs/mjansen-columbo-icpe25.pdf}}
+%  {In Proceedings of 16th ACM/SPEC International Conference on Performance Engineering (ICPE'25), May 2025}
+%  {M. Jansen, S. Talluri, \underline{K. Doekemeijer}, N. Tehrany, A. Iosup, A. Trivedi}
 
-\item
-  ``PowerSensor3: A fast and accurate open source power measurement tool'', 
-  S. van der Vlugt, L. Oostrum, G. Schoonderbeek, B. van Werkhoven, B. Veenboer, \underline{K. Doekemeijer}, J. Romein,
-  \textit{2025 IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS)}, 
-  August, 2025.
+\cvEntry
+  {\projectlink{An I/O Characterizing Study of Offloading LLM Models and KV Caches to NVMe SSD}{https://atlarge-research.com/pdfs/2025-cheops-llm.pdf}}
+  {5th Workshop on Challenges and Opportunities of Efficient and Performant Storage Systems (CHEOPS'25)}
+  {Z. Ren, \underline{K. Doekemeijer}, T. De Matteis,  C. Pinto, R. Stoica, A. Trivedi}
 
-\item
-  ``Columbo: A Reasoning Framework for Kubernetes’ Configuration Space'', 
-  M. Jansen, S. Talluri, \underline{K. Doekemeijer}, N. Tehrany, A. Iosup, A. Trivedi,
-  \textit{In Proceedings of 16th ACM/SPEC International Conference on Performance Engineering (ICPE'25)}, 
-  May, 2025.
+\cvEntry
+  {\projectlink{Exploring I/O Management Performance in ZNS with ConfZNS++}{https://atlarge-research.com/pdfs/2024-systor-zns-io-management.pdf}}
+  {17th ACM International Conference on Systems and Storage (SYSTOR'24)}
+  {\underline{K. Doekemeijer}, D. Maisenbacher, Z. Ren, N. Tehrany, M. Bjørling, A. Trivedi\par \presentationlink{SYSTOR'24}{https://krien.github.io/downloads/talk_systor_2024.pdf}}
 
-\item
-  ``An I/O Characterizing Study of Offloading LLM Models and KV Caches to NVMe SSD'', 
-  Z. Ren, \underline{K. Doekemeijer}, T. De Matteis,  C. Pinto, R. Stoica, A. Trivedi,
-  \textit{In Proceedings of the 5th Workshop on Challenges and Opportunities of Efficient and Performant Storage Systems (CHEOPS'25)}, 
-  March, 2025.
+\cvEntry
+  {\projectlink{ZWAL: Rethinking Write-ahead Logs for ZNS SSDs with Zone Appends}{https://doi.org/10.1145/3689051.3689060}}
+  {ACM SIGOPS Operating Systems Review, Volume 58, Issue 1 (SIGOPS OSR'24)}
+  {\underline{K. Doekemeijer}, Z. Ren, N. Tehrany, A. Trivedi\par \presentationlink{CHEOPS'24}{https://krien.github.io/downloads/talk_zwal_2024.pdf}}
 
-\item
-  ``Exploring I/O Management Performance in ZNS with ConfZNS++'', 
-  \underline{K. Doekemeijer}, D. Maisenbacher, Z. Ren, N. Tehrany, M. Bjørling, A. Trivedi,
-  \textit{In Proceedings of the 17th ACM International Conference on Systems and Storage (SYSTOR'24)}, 
-  September, 2024.
+%\cvEntry
+%  {\projectlink{zns-tools: An eBPF-powered, Cross-Layer Storage Profiling Tool for NVMe ZNS SSDs}{https://atlarge-research.com/pdfs/2024-zns-tools.pdf}}
+%  {In Proceedings of the 4th Workshop on Challenges and Opportunities of Efficient and Performant Storage Systems (CHEOPS'24), May 2024}
+%  {N. Tehrany, \underline{K. Doekemeijer}, A. Trivedi}
 
-\item
-  ``ZWAL: Rethinking Write-ahead Logs for ZNS SSDs with Zone Appends'', 
-  \underline{K. Doekemeijer}, Z. Ren, N. Tehrany, A. Trivedi,
-  \textit{ACM SIGOPS Operating Systems Review, Volume 58, Issue 1 (SIGOPS OSR'24)}, 
-  August, 2024.
+% \cvEntry
+%  {\projectlink{ZWAL: Rethinking Write-ahead Logs for ZNS SSDs with Zone Appends}{https://atlarge-research.com/pdfs/2024-zns-wal.pdf}}
+%  {In Proceedings of the 4th Workshop on Challenges and Opportunities of Efficient and Performant Storage Systems (CHEOPS'24), May 2024}
+%  {\underline{K. Doekemeijer}, Z. Ren, N. Tehrany, A. Trivedi}
 
-\item
-  ``zns-tools: An eBPF-powered, Cross-Layer Storage Profiling Tool for NVMe ZNS SSDs'', 
-  N. Tehrany, \underline{K. Doekemeijer}, A. Trivedi,
-  \textit{In Proceedings of the 4th Workshop on Challenges and Opportunities of Efficient and Performant Storage Systems (CHEOPS'24)},
-  May, 2024.
+\cvEntry
+  {\projectlink{BFQ, Multiqueue-Deadline, or Kyber? Performance Characterization of Linux Storage Schedulers in the NVMe Era}{https://atlarge-research.com/pdfs/2024-io-schedulers.pdf}}
+  {15th ACM/SPEC International Conference on Performance Engineering (ICPE'24)}
+  {Z. Ren, \underline{K. Doekemeijer}, N. Tehrany, A. Trivedi\par  \emph{Best Research Paper Award}.}
 
-\item
-  ``ZWAL: Rethinking Write-ahead Logs for ZNS SSDs with Zone Appends'', 
-  \underline{K. Doekemeijer}, Z. Ren, N. Tehrany, A. Trivedi,
-  \textit{In Proceedings of the 4th Workshop on Challenges and Opportunities of Efficient and Performant Storage Systems (CHEOPS'24)}, 
-  May, 2024.
+% \cvEntry
+%  {\projectlink{A Systematic Configuration Space Exploration of the Linux Kyber I/O Scheduler}{https://atlarge-research.com/pdfs/hotcloudperf24-kyber.pdf}}
+%  {Companion of the 15th ACM/SPEC International Conference on Performance Engineering (ICPE’24 Companion), May 2024}
+%  {Z. Ren, \underline{K. Doekemeijer}, A. Trivedi}
 
-\item
-  ``BFQ, Multiqueue-Deadline, or Kyber? Performance Characterization of Linux Storage Schedulers in the NVMe Era'', 
-  Z. Ren, \underline{K. Doekemeijer}, N. Tehrany, A. Trivedi,
-  \textit{In Proceedings of 15th ACM/SPEC International Conference on Performance Engineering (ICPE'24)}, 
-  May, 2024. 
-  \textbf{Winner of ``Best research paper award''}.
+%\cvEntry
+%  {\projectlink{Reviving Storage Systems Education in the 21st Century — An experience report}{https://atlarge-research.com/pdfs/2024-stosys-education.pdf}}
+%  {In 2024 IEEE/ACM 24rd International Symposium on Cluster, Cloud and Internet Computing (CCGrid'24), May 2024}
+%)  {A. Trivedi, M. Jansen, \underline{K. Doekemeijer}, S. Talluri, N. Tehrany\par \textbf{Nominated for ``Best paper award''}.}
 
-\item
-  ``A Systematic Configuration Space Exploration of the Linux Kyber I/O Scheduler'', 
-  Z. Ren, \underline{K. Doekemeijer}, A. Trivedi,
-  \textit{Companion of the 15th ACM/SPEC International Conference on Performance Engineering (ICPE’24 Companion)}, 
-  May, 2024.
+\cvEntry
+  {\projectlink{Performance Characterization of NVMe Flash Devices with Zoned Namespaces (ZNS)}{https://atlarge-research.com/pdfs/2023-cluster-zns-performance-kdoekemeijer.pdf}}
+  {2023 IEEE International Conference on Cluster Computing (CLUSTER)}
+  {\underline{K. Doekemeijer*}, N. Tehrany*, B. Chandrasekaran, M. Bjørling, A. Trivedi\par \presentationlink{CLUSTER'23}{https://krien.github.io/downloads/talk_cluster_2023.pdf}}
 
-\item
-  ``Reviving Storage Systems Education in the 21st Century — An experience report'', 
-  A. Trivedi, M. Jansen, \underline{K. Doekemeijer}, S. Talluri, N. Tehrany,
-  \textit{In 2024 IEEE/ACM 24rd International Symposium on Cluster, Cloud and Internet Computing (CCGrid'24)}, 
-  May, 2024. 
-  \textbf{Nominated for ``Best paper award''}.
-
-\item
-  ``Performance Characterization of NVMe Flash Devices with Zoned Namespaces (ZNS)'', 
-  \underline{K. Doekemeijer}, N. Tehrany, B. Chandrasekaran, M. Bjørling, A. Trivedi,
-  \textit{2023 IEEE International Conference on Cluster Computing (CLUSTER)}, 
-  October, 2023.
-
-\end{itemize}
-
-\textbf{Preprints}
-\begin{itemize}[label={}]
-\item
-  ``Understanding (Un)Written Contracts of NVMe ZNS Devices with \texttt{zns-tools}'', 
-  N. Tehrany, \underline{K. Doekemeijer}, A. Trivedi,
-  \textit{arXiv:2307.11860; Computing Research Repository (CoRR)}, 
-  July, 2023.
-
-\item
-  ``A Survey on the Integration of NAND Flash Storage in the Design of File Systems and the Host Storage Software Stack'', 
-  N. Tehrany, \underline{K. Doekemeijer}, A. Trivedi,
-  \textit{arXiv:2307.11866; Computing Research Repository (CoRR)}, 
-  July, 2023.
-
-\item
-  ``Key-Value Stores on Flash Storage Devices: A Survey'', 
-  \underline{K. Doekemeijer}, A. Trivedi,
-  \textit{arXiv:2205.07975; Computing Research Repository (CoRR)}, 
-  August, 2022.
-\end{itemize}
-
-
-\textbf{Other}
-\begin{itemize}[label={}]
-\item
-  \textbf{Poster}: 
-  ``TropoDB: Design, Implementation and Evaluation of a KV-Store for Zoned Namespace Devices'',
-  \underline{K. Doekemeijer}, A. Trivedi,
-  \textit{ICT.OPEN} (National Dutch ICT conference),
-  April, 2023, Utrecht, The Netherlands.
-
-\item
-  \textbf{Master thesis}: 
-  ``TropoDB: Design, Implementation and Evaluation of an Optimised KV-Store for NVMe Zoned Namespace Devices'',
-  August, 2022, Amsterdam, The Netherlands.
-  Won the \textbf{ADS thesis award} (Amsterdam Data Science).
-\end{itemize}
-
-\section{Talks}
-    \textbf{Conference}
-    \begin{itemize}[label={}]
-    \item
-        ``Characterizing Energy Efficiency Trade-offs in the Linux Storage Stack for Flash-based NVMe SSDs'',
-        \textit{IISWC'26}, October, 2026, Boulder, CO, USA.
-    \item
-        ``Does Linux Provide Performance Isolation for NVMe SSDs? Configuring cgroups for I/O Control in the NVMe Era'',
-        \textit{IISWC'25}, October, 2025, Irvine, CA, USA.
-    \item
-        ``Exploring I/O Management Performance in ZNS with ConfZNS++'',
-        \textit{SYSTOR'24}, September, 2024, Virtual, Israel.
-    \item
-        ``ZWAL: Rethinking Write-ahead Logs for ZNS SSDs with Zone Appends'',
-        \textit{CHEOPS'24 at EuroSys 2024}, April, 2024, Athens, Greece.
-    \item
-        ``Performance Characterization of NVMe Flash Devices with Zoned Namespaces (ZNS)'',
-        \textit{CLUSTER'23}, November, 2023, Santa Fe, NM, USA.
-    \end{itemize}
-    
-    \textbf{Other}
-    \begin{itemize}[label={}]
-    \item
-      ``ZWAL: Rethinking Write-ahead Logs for ZNS SSDs with Zone Appends'',
-      \textit{CompSys'24} (Dutch Computer Systems), May, 2024, Sint michielsgestel, The Netherlands.
-    
-    \item
-      ``TropoDB: Design, Implementation and Evaluation of a KV-Store for Zoned Namespace Devices'',
-      \textit{CompSys'23} (Dutch Computer Systems), June, 2023, Soesterberg, The Netherlands.
-    \end{itemize}
+\par\addvspace{6pt}
+Full publication list: \projectlink{https://dblp.org/pid/320/7804.html}{https://dblp.org/pid/320/7804.html}
 
 \section{Community Service}
-\textbf{Reviewer}:
-\begin{itemize}[label={}]
-\itemsep0em
-  \item Paper: \textit{ACM Transactions on Storage (TOS)}, 2025
-  
-  \item Paper: \textit{ACM/IFIP International Middleware Conference (Middleware)}, 2025
-  
-  \item Paper: \textit{ACM/SPEC International Conference on Performance Engineering (ICPE)}, 2024
-  
-  \item Paper: \textit{IEEE/ACM International Symposium on Cluster, Cloud and Internet Computing (CCGrid)}, 2024
-   
-  \item Paper: \textit{ACM International Symposium on High-Performance Parallel and Distributed Computing (HPDC)}, 2023
 
-  \item Artifact: \textit{Symposium on Operating Systems Principles (SOSP)}, 2023
-\end{itemize}
+\textbf{Paper reviewing}: ACM TOS (2025), ACM/IFIP Middleware (2025), ACM/SPEC ICPE (2024), IEEE/ACM CCGrid (2024), ACM HPDC (2023).
 
-\section{Teaching, Supervision}
-\textbf{Teaching Assistant}:
-\begin{itemize}[label={}]
-\itemsep0em
-  \item Advanced Systems Programming (BSc., 2025) -- Supporting TA\\
-  \textit{Teaching students how to design, implement and evaluate systems software (i.e., network applications, runtime systems such as NodeJS)}.
+\textbf{Artifact evaluation}: SOSP (2023).
 
-  \item Distributed Systems (MSc., 2024) -- Organizer for storage system lab projects\\
-  \textit{Teaching students how to design, implement and evaluate distributed systems}.
-  
-  \item Advanced Network Programming (BSc., 2023--2024) -- Lead TA\\
-  \textit{Teaching students how to design, implement and evaluate network stacks (i.e., ICMP, TCP)}.
+% \section{Teaching, Supervision}
 
-  \item Storage Systems (MSc., 2023) -- Lead TA\\
-  \textit{Teaching students how to design, implement and evaluate storage systems (i.e., FTL, FS, KV-store)}.
+% \textbf{Teaching Assistant}:
 
-  \item Systems Seminar (MSc., 2023--2025) -- TA, lead TA for artifacts\\
-  \textit{Teaching students how to read/review computer systems papers and how to reproduce/review paper artifacts}.
-\end{itemize}
+% \cvEntry
+%   {\textbf{Advanced Systems Programming}}
+%   {BSc., 2025 -- Supporting TA}
+%   {Teaching students how to design, implement and evaluate systems software (i.e., network applications, runtime systems such as NodeJS).}
 
-\textbf{Supervision}:
-\begin{itemize}[label={}]
-\itemsep0em
-  \item Duc Anh Phan (MSc. research project, 2025) -- Daily supervisor\\  
-  \textit{LLM KV Cache Performance Characterization When Using Disk Offloading for Prefix Caching}.
+% \cvEntry
+%   {\textbf{Distributed Systems}}
+%   {MSc., 2024 -- Organizer for storage system lab projects}
+%   {Teaching students how to design, implement and evaluate distributed systems.}
 
-  \item Joseph Kanichai  (MSc. thesis, 2025) -- Daily supervisor\\  
-  \textit{Characterizing The Energy Contribution and Energy-Performance Trade-offs of NVMe SSDs in the Linux Storage Stack}.
+% \cvEntry
+%   {\textbf{Advanced Network Programming}}
+%   {BSc., 2023--2024 -- Lead TA}
+%   {Teaching students how to design, implement and evaluate network stacks (i.e., ICMP, TCP).}
 
-  \item Yigit Abaci  (BSc. thesis, 2025) -- Daily supervisor\\  
-  \textit{A Performance Analysis of TC for High Speed, Scalable Data Center Networks}.
+% \cvEntry
+%   {\textbf{Storage Systems}}
+%   {MSc., 2023 -- Lead TA}
+%   {Teaching students how to design, implement and evaluate storage systems (i.e., FTL, FS, KV-store).}
 
-  \item Gleb Mishchenko  (BSc. honours program, 2025) -- Daily supervisor\\
-  \textit{You do not need fast NVMes for MVEs. PokeSto: A Storage Benchmark for Modifiable Virtual Environments}.
-  
-  \item Sudarsan Sivakumar (MSc. thesis, 2024) -- Daily supervisor\\ 
-  \textit{Performance Characterization Study of NVMe Storage Over TCP}.
-  
-  \item Darko Vujica (BSc. thesis, 2024) -- Daily supervisor\\ 
-  \textit{Exploring Redis Persistence Modes: Introducing AOFURing, an io\_uring AOF Extension}.
-  
-  \item Vincent Kohm (BSc. thesis, 2024) -- Daily supervisor\\ 
-  \textit{Optimizing Metadata Handling with vkFS: A Hybrid Key-Value Store File System leveraging RocksDB}.
-  
-  \item Sudarsan Sivakumar (MSc. survey, 2024) -- Daily supervisor\\ 
-  \textit{A survey on flash storage disaggregation: performance and quality of service considerations}.
-\end{itemize}
+% \cvEntry
+%   {\textbf{Systems Seminar}}
+%   {MSc., 2023--2025 -- TA, lead TA for artifacts}
+%   {Teaching students how to read/review computer systems papers and how to reproduce/review paper artifacts.}
 
-%
+% \textbf{Supervision}:
+
+% \cvEntry
+%   {\textbf{Duc Anh Phan}}
+%   {MSc. research project, 2025 -- Daily supervisor}
+%   {LLM KV Cache Performance Characterization When Using Disk Offloading for Prefix Caching.}
+
+% \cvEntry
+%   {\textbf{Joseph Kanichai}}
+%   {MSc. thesis, 2025 -- Daily supervisor}
+%   {Characterizing The Energy Contribution and Energy-Performance Trade-offs of NVMe SSDs in the Linux Storage Stack.}
+
+% \cvEntry
+%   {\textbf{Yigit Abaci}}
+%   {BSc. thesis, 2025 -- Daily supervisor}
+%   {A Performance Analysis of TC for High Speed, Scalable Data Center Networks.}
+
+% \cvEntry
+%   {\textbf{Gleb Mishchenko}}
+%   {BSc. honours program, 2025 -- Daily supervisor}
+%   {You do not need fast NVMes for MVEs. PokeSto: A Storage Benchmark for Modifiable Virtual Environments.}
+
+% \cvEntry
+%   {\textbf{Sudarsan Sivakumar}}
+%   {MSc. thesis, 2024 -- Daily supervisor}
+%   {Performance Characterization Study of NVMe Storage Over TCP.}
+
+% \cvEntry
+%   {\textbf{Darko Vujica}}
+%   {BSc. thesis, 2024 -- Daily supervisor}
+%   {Exploring Redis Persistence Modes: Introducing AOFURing, an io\_uring AOF Extension.}
+
+% \cvEntry
+%   {\textbf{Vincent Kohm}}
+%   {BSc. thesis, 2024 -- Daily supervisor}
+%   {Optimizing Metadata Handling with vkFS: A Hybrid Key-Value Store File System leveraging RocksDB.}
+
+% \cvEntry
+%   {\textbf{Sudarsan Sivakumar}}
+%   {MSc. survey, 2024 -- Daily supervisor}
+%   {A survey on flash storage disaggregation: performance and quality of service considerations.}
+
 %-----------PROGRAMMING SKILLS-----------
 % \section{Skills}
 %  \begin{itemize}[leftmargin=0.15in, label={}]

@@ -1,6 +1,6 @@
 LATEX= pdflatex --shell-escape
 
-MAINDOC= main
+MAINDOC?=main_rnd
 OUTPDF=../downloads/CV_KrijnDoekemeijer_2026.pdf
 
 all: clean
